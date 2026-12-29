@@ -21,12 +21,10 @@ Przejdź OFI na drugą stronę łąki, zanim zrobi to przeciwnik. Grać można z
 
 ## Prywatność
 
-Gra nie ma kont i nie używa ciasteczek. Wybrany język i poziom bota zostają tylko w Twojej przeglądarce. GoatCounter zlicza wejścia i zdarzenia (język, rozpoczęcie gry, instalacja), bez śledzenia osób. Gra z drugą osobą łączy urządzenia przez usługę PeerJS (WebRTC), więc adres IP może być widoczny dla usługi i drugiej strony. Kod podawaj tylko znajomym.
+Gra nie ma kont i nie używa ciasteczek. Wybrany język i poziom bota zostają tylko w Twojej przeglądarce. GoatCounter zlicza wejścia i zdarzenia (język, rozpoczęcie gry, instalacja), bez śledzenia osób. Gra z drugą osobą wysyła ruchy przez publiczny serwer MQTT (EMQX lub HiveMQ), bez imion i danych osobowych. Kod podawaj tylko znajomym.
 
 ## Licencja
 
 Gra (kod, grafiki i teksty) jest objęta licencją **All Rights Reserved (ARR)**, czyli wszelkie prawa zastrzeżone. Nie wolno jej kopiować, zmieniać ani rozpowszechniać bez zgody autora. Szczegóły są w pliku [LICENSE](LICENSE).
 
 Font **Itim** (autorzy: Cadson Demak i Pablo Impallari) jest na licencji **SIL Open Font License 1.1**. Jej treść jest w pliku [Itim-OFL.txt](Itim-OFL.txt).
-
-Biblioteka **PeerJS** jest na licencji **MIT**: [PeerJS-LICENSE.txt](PeerJS-LICENSE.txt).

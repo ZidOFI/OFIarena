@@ -62,6 +62,7 @@ p.sm{font-size:calc(var(--u)*13.5)}
 #bar .v i{width:calc(var(--u)*12);height:calc(var(--u)*56)}
 #bar .btn:disabled{opacity:.4}
 #mycode:empty{display:none}.code{display:block;width:100%;font:inherit;font-size:calc(var(--u)*30);text-align:center;letter-spacing:.2em;color:var(--ink);background:#fffbd8;border:calc(var(--u)*2) solid #b9dc8d;border-radius:calc(var(--u)*14);margin-top:calc(var(--u)*10);padding:calc(var(--u)*6);-webkit-user-select:text;user-select:text}
+.full{display:none;position:fixed;inset:0;z-index:50;background:#fff89c;flex-direction:column;justify-content:center;text-align:center;padding:20px;line-height:2;font-family:Itim,sans-serif}@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){#rot{display:flex}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OFIarena","url":"https://ofiarena.pl/","description":"Darmowa gra przeglądarkowa z owieczką OFI."}</script>
 </head><body>
 <div id="wrap"><div id="stage">
@@ -81,7 +82,10 @@ p.sm{font-size:calc(var(--u)*13.5)}
 <button class="btn lopt" data-l="pl">Polski</button><button class="btn lopt" data-l="en">English</button><button class="btn lopt" data-l="it">Italiano</button><button class="btn alt" id="lClose" data-i18n="close"></button></div></div>
 <div id="toast"></div>
 </div></div>
-<script src="peerjs.min.js"></script>
+<noscript><p style="position:fixed;inset:0;background:#fff89c;padding:2em;z-index:99">Włącz JavaScript. / Please enable JavaScript. / Attiva JavaScript.</p></noscript>
+<div class="full" id="err" onclick="location.reload()">Coś się zepsuło. Dotknij, aby odświeżyć.<br>Something went wrong. Tap to reload.<br>Qualcosa è andato storto. Tocca per ricaricare.</div>
+<div class="full" id="rot">Obróć telefon pionowo.<br>Turn your phone upright.<br>Gira il telefono in verticale.</div>
+<script>onerror=function(m,src){if(src&&src.indexOf(location.host)>-1)document.getElementById('err').style.display='flex'}</script>
 <script>
 var N=10,G=[0,9];
 function fresh(first){return{p:[[9,4],[0,5]],w:[10,10],H:Array(81).fill(0),V:Array(81).fill(0),t:first}}
@@ -130,9 +134,9 @@ function botMove(s,lv){var L=LV[lv],m=moves(s),win=m.filter(function(x){return !
     best=cur;list.sort(function(x,y){return y.v-x.v})}}catch(e){if(e!=='T')throw e}
   return best}
 var TR={
-pl:{intro:"Dojdź na drugi koniec łąki przed przeciwnikiem.",play:"Graj z botem",friend:"Graj z kimś",gen:"Wygeneruj kod",enter:"Wpisz kod",join:"Połącz",wait:"Łączenie…",send:"Podaj ten kod drugiej osobie i czekaj.",badcode:"Nie ma gry z takim kodem.",neterr:"Brak połączenia. Sprawdź internet.",gone:"Druga osoba się rozłączyła",theirs:"Tura przeciwnika",opp:"Rowy przeciwnika",install:"Zainstaluj grę",again:"Zagraj jeszcze raz",menu:"Menu",langT:"Wybierz język",close:"Zamknij",yours:"Twoja tura",bots:"Tura bota",vert:"Rów pionowy",horiz:"Rów poziomy",you:"Twoje rowy",bot:"Rowy bota",won:"Gratulacje, wygrana!",lost:"Niestety przegrałeś/aś",bad:"Tu nie można postawić rowu",skip:"Brak ruchu, tracisz turę",hIos:"Stuknij „Udostępnij”, a potem „Do ekranu początkowego”.",hGen:"Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”."},
-en:{intro:"Reach the far side of the meadow before your opponent.",play:"Play vs bot",friend:"Play with someone",gen:"Generate code",enter:"Enter code",join:"Connect",wait:"Connecting…",send:"Give this code to the other player and wait.",badcode:"There’s no game with that code.",neterr:"No connection. Check your internet.",gone:"The other player disconnected",theirs:"Opponent’s turn",opp:"Opponent’s ditches",install:"Install game",again:"Play again",menu:"Menu",langT:"Choose language",close:"Close",yours:"Your turn",bots:"Bot’s turn",vert:"Vertical ditch",horiz:"Horizontal ditch",you:"Your ditches",bot:"Bot’s ditches",won:"Congratulations, you won!",lost:"Sorry, you lost",bad:"You can’t dig a ditch here",skip:"No move, turn skipped",hIos:"Tap “Share”, then “Add to Home Screen”.",hGen:"Open the browser menu and choose “Install app” or “Add to Home screen”."},
-it:{intro:"Raggiungi l’altro lato del prato prima di chi ti sfida.",play:"Gioca contro il bot",friend:"Gioca con qualcuno",gen:"Genera un codice",enter:"Inserisci il codice",join:"Collega",wait:"Connessione…",send:"Dai questo codice all’altra persona e aspetta.",badcode:"Nessuna partita con questo codice.",neterr:"Nessuna connessione. Controlla internet.",gone:"L’altra persona si è disconnessa",theirs:"Turno avversario",opp:"Fossi avversari",install:"Installa il gioco",again:"Gioca ancora",menu:"Menu",langT:"Scegli la lingua",close:"Chiudi",yours:"Tocca a te",bots:"Turno del bot",vert:"Fosso verticale",horiz:"Fosso orizzontale",you:"I tuoi fossi",bot:"Fossi del bot",won:"Complimenti, hai vinto!",lost:"Peccato, hai perso",bad:"Qui non puoi scavare un fosso",skip:"Nessuna mossa, salti il turno",hIos:"Tocca “Condividi”, poi “Aggiungi alla schermata Home”.",hGen:"Apri il menu del browser e scegli “Installa app” o “Aggiungi a schermata Home”."}};
+pl:{intro:"Dojdź na drugi koniec łąki przed przeciwnikiem.",play:"Graj z botem",friend:"Graj z kimś",gen:"Wygeneruj kod",enter:"Wpisz kod",join:"Połącz",wait:"Łączenie…",send:"Podaj ten kod drugiej osobie i czekaj.",badcode:"Nie ma takiej gry. Sprawdź kod; obie osoby muszą mieć otwartą, odświeżoną grę.",neterr:"Nie udało się połączyć. Zmień sieć (Wi‑Fi lub dane) albo wyłącz VPN i spróbuj ponownie.",weak:"Słabe połączenie, czekam…",recon:"Łączę ponownie…",offline:"Brak internetu. Z botem możesz grać dalej.",gone:"Druga osoba się rozłączyła",theirs:"Tura przeciwnika",opp:"Rowy przeciwnika",install:"Zainstaluj grę",again:"Zagraj jeszcze raz",menu:"Menu",langT:"Wybierz język",close:"Zamknij",yours:"Twoja tura",bots:"Tura bota",vert:"Rów pionowy",horiz:"Rów poziomy",you:"Twoje rowy",bot:"Rowy bota",won:"Gratulacje, wygrana!",lost:"Niestety przegrałeś/aś",bad:"Tu nie można postawić rowu",skip:"Brak ruchu, tracisz turę",hIos:"Stuknij „Udostępnij”, a potem „Do ekranu początkowego”.",hGen:"Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”."},
+en:{intro:"Reach the far side of the meadow before your opponent.",play:"Play vs bot",friend:"Play with someone",gen:"Generate code",enter:"Enter code",join:"Connect",wait:"Connecting…",send:"Give this code to the other player and wait.",badcode:"No such game. Check the code; both players need the game open and refreshed.",neterr:"Couldn’t connect. Switch network (Wi‑Fi or mobile data) or turn off your VPN and try again.",weak:"Weak connection, waiting…",recon:"Reconnecting…",offline:"No internet. You can still play the bot.",gone:"The other player disconnected",theirs:"Opponent’s turn",opp:"Opponent’s ditches",install:"Install game",again:"Play again",menu:"Menu",langT:"Choose language",close:"Close",yours:"Your turn",bots:"Bot’s turn",vert:"Vertical ditch",horiz:"Horizontal ditch",you:"Your ditches",bot:"Bot’s ditches",won:"Congratulations, you won!",lost:"Sorry, you lost",bad:"You can’t dig a ditch here",skip:"No move, turn skipped",hIos:"Tap “Share”, then “Add to Home Screen”.",hGen:"Open the browser menu and choose “Install app” or “Add to Home screen”."},
+it:{intro:"Raggiungi l’altro lato del prato prima di chi ti sfida.",play:"Gioca contro il bot",friend:"Gioca con qualcuno",gen:"Genera un codice",enter:"Inserisci il codice",join:"Collega",wait:"Connessione…",send:"Dai questo codice all’altra persona e aspetta.",badcode:"Partita non trovata. Controlla il codice; il gioco dev’essere aperto e aggiornato per entrambi.",neterr:"Connessione non riuscita. Cambia rete (Wi‑Fi o dati) o disattiva la VPN e riprova.",weak:"Connessione debole, attendo…",recon:"Riconnessione…",offline:"Niente internet. Puoi giocare contro il bot.",gone:"L’altra persona si è disconnessa",theirs:"Turno avversario",opp:"Fossi avversari",install:"Installa il gioco",again:"Gioca ancora",menu:"Menu",langT:"Scegli la lingua",close:"Chiudi",yours:"Tocca a te",bots:"Turno del bot",vert:"Fosso verticale",horiz:"Fosso orizzontale",you:"I tuoi fossi",bot:"Fossi del bot",won:"Complimenti, hai vinto!",lost:"Peccato, hai perso",bad:"Qui non puoi scavare un fosso",skip:"Nessuna mossa, salti il turno",hIos:"Tocca “Condividi”, poi “Aggiungi alla schermata Home”.",hGen:"Apri il menu del browser e scegli “Installa app” o “Aggiungi a schermata Home”."}};
 function ev(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
 function evLoad(n,t,k){if(window.goatcounter&&window.goatcounter.count)ev(n,t);else if(k<4)setTimeout(function(){evLoad(n,t,k+1)},1000)}
 var $=function(i){return document.getElementById(i)},cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage'),
@@ -148,11 +152,11 @@ function show(id){['menu','end','online','langmenu'].forEach(function(o){$(o).cl
 function ui(){var me=on&&S.t===0;$('turn').style.display=on?'flex':'none';$('turn').className=me?'':'no';$('turn').lastChild.textContent=tr(me?'yours':net?'theirs':'bots');
   $('bar').style.display=me?'flex':'none';document.querySelectorAll('#bar .btn').forEach(function(b){b.disabled=!S.w[0]});
   if($('end').classList.contains('on')||!on)$('endT').textContent=tr(S.p[0][0]===0?'won':'lost')}
-function start(n){ev('start-gry','Start gry');if(net){round=typeof n==='number'?n:round+1;first=(round%2===1)===host?0:1}else first=1-first;game++;S=fresh(first);on=true;drag=null;show('');turn()}
+function start(n){ev('start-gry','Start gry');if(net){round=typeof n==='number'?n:round+1;first=(round%2===1)===host?0:1}else first=1-first;game++;cnt=0;last=null;S=fresh(first);on=true;drag=null;show('');turn()}
 function turn(){ui();var g=game;
-  if(net?!steps(S,S.t).length&&!S.w[S.t]:moves(S)[0].pass){if(S.t===0)toast(tr('skip'));setTimeout(function(){if(g===game){S=play(S,{pass:1});turn()}},900);return}
+  if(net?!steps(S,S.t).length&&!S.w[S.t]:moves(S)[0].pass){if(S.t===0)toast(tr('skip'));setTimeout(function(){if(g===game){S=play(S,{pass:1});cnt++;turn()}},900);return}
   if(S.t===1&&!net)setTimeout(function(){if(g===game&&on)apply(botMove(S,lv))},450)}
-function apply(m){var who=S.t;if(net&&who===0)conn.send({n:round,m:m});S=play(S,m);drag=null;
+function apply(m){var who=S.t;if(net&&who===0){last={k:cnt,m:m};tx()}cnt++;S=play(S,m);drag=null;
   if(S.p[who][0]===G[who]){on=false;
     if(!net)lv=Math.max(0,Math.min(4,lv+(who===0?1:-1)));try{localStorage.setItem('ofiarena-lv',lv)}catch(e){}
     $('endimg').src=who?'bird2.webp':'bird.webp';ui();var g=game;setTimeout(function(){if(g===game){show('end');back='end'}},600);return}
@@ -190,7 +194,7 @@ function draw(now){requestAnimationFrame(draw);var t=now/1000;
     if(r===0||r===9){box(bx+1,by+1,C-2,C-2,5);cx.strokeStyle=r?'#e0453a':'#2f7fe0';cx.lineWidth=2.5;cx.stroke()}}
   for(var i=0;i<81;i++){var wx=X+mid(i%9),wy=Y+mid(i/9|0);if(S.H[i])ditch('h',wx,wy);if(S.V[i])ditch('v',wx,wy)}
   if(on&&S.t===0&&!drag)steps(S,0).forEach(function(p){cx.beginPath();cx.arc(X+p[1]*P+C/2,Y+p[0]*P+C/2,6,0,6.283);cx.fillStyle='#111';cx.fill()});
-  S.p.forEach(function(p,i){if(img[i].complete)cx.drawImage(img[i],X+p[1]*P-5,Y+p[0]*P-5,C+10,C+10)});
+  S.p.forEach(function(p,i){if(!(img[i].complete&&img[i].naturalWidth)){cx.beginPath();cx.arc(X+p[1]*P+C/2,Y+p[0]*P+C/2,13,0,6.283);cx.fillStyle=i?'#2f7fe0':'#e0453a';cx.fill()}else cx.drawImage(img[i],X+p[1]*P-5,Y+p[0]*P-5,C+10,C+10)});
   cx.fillStyle='#3f5a2a';cx.font='15px Itim,sans-serif';
   if(on){cx.fillText(tr(net?'opp':'bot')+': '+S.w[1],W/2,122);cx.fillText(tr('you')+': '+S.w[0],W/2,495)}
   if(drag){if(drag.r>=0)ditch(drag.o,X+mid(drag.c),Y+mid(drag.r),drag.ok?'#3fbf3f':'#e0453a');
@@ -207,34 +211,54 @@ document.querySelectorAll('#bar .btn').forEach(function(b){
   b.onpointercancel=function(){drag=null};b.oncontextmenu=function(e){e.preventDefault()}});
 cv.onpointerdown=function(e){if(!on||S.t!==0)return;var p=pos(e),c=Math.floor((p[0]-X+2.75)/P),r=Math.floor((p[1]-Y+2.75)/P);
   if(steps(S,0).some(function(s){return s[0]===r&&s[1]===c}))apply({r:r,c:c})};
-var peer,conn,net=false,host=false,round=0,hb,seen;
-function drop(){clearInterval(hb);var p=peer,c=conn;peer=conn=null;net=false;if(c&&c.open)c.send({bye:1});if(p)setTimeout(function(){p.destroy()},300)}
+var BR=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+var sock=null,net=false,paired=false,up=false,host=false,round=0,cnt=0,last=null,sess=0,timer,seen,t0,code,other,myId=Math.random().toString(36).slice(2,10);
+function bytes(s){return Array.from(new TextEncoder().encode(s))}
+function mstr(s){var b=bytes(s);return[b.length>>8,b.length&255].concat(b)}
+function pkt(t,b){var n=b.length,h=[t];do{var x=n%128;n=n/128|0;h.push(n?x|128:x)}while(n);return new Uint8Array(h.concat(b))}
+function mq(url,sub,ready,msg,down){var ws=new WebSocket(url,'mqtt'),buf=new Uint8Array(0),ok=false,dead=false,ka,to=setTimeout(function(){ws.close()},6000);ws.binaryType='arraybuffer';
+  ws.onopen=function(){ws.send(pkt(16,mstr('MQTT').concat([4,2,0,30],mstr('ofi'+Math.random().toString(36).slice(2,12)))))};
+  ws.onmessage=function(e){var f=new Uint8Array(e.data),d=new Uint8Array(buf.length+f.length);d.set(buf);d.set(f,buf.length);var i=0;while(true){var j=i+1,n=0,m=1,x=128;while(x&128&&j<d.length){x=d[j++];n+=(x&127)*m;m*=128}if(x&128||j+n>d.length)break;var t=d[i]>>4,b=d.subarray(j,j+n);i=j+n;
+    if(t===2){if(b[1])ws.close();else ws.send(pkt(130,[0,1].concat(mstr(sub),[0])))}
+    else if(t===9){ok=true;clearTimeout(to);ka=setInterval(function(){if(ws.readyState===1)ws.send(new Uint8Array([192,0]))},20000);ready()}
+    else if(t===3){var o=null;try{o=JSON.parse(new TextDecoder().decode(b.subarray(2+b[0]*256+b[1])))}catch(z){}if(o)msg(o)}}buf=d.slice(i)};
+  ws.onclose=function(){clearTimeout(to);clearInterval(ka);if(!dead){dead=true;down()}};
+  return{send:function(top,o){if(ok&&ws.readyState===1)ws.send(pkt(48,mstr(top).concat(bytes(JSON.stringify(o)))))},end:function(){dead=true;ws.close()}}}
+function topic(toHost){return'ofiarena/3/'+code+(toHost?'/h':'/g')}
+function put(o){if(sock){o.id=myId;sock.send(topic(!host),o)}}
+function tx(){put({n:round,k:last&&last.k,m:last&&last.m})}
+function drop(){sess++;clearInterval(timer);if(paired)put({bye:1});if(sock)sock.end();sock=null;net=paired=up=false;last=null}
 function home(){game++;on=false;drag=null;drop();S=fresh(0);back='menu';show('menu');ui()}
-function gone(){if(!peer)return;home();toast(tr('gone'))}
+function gone(){home();toast(tr('gone'))}
 function say(k){$('net').setAttribute('data-i18n',k);$('net').textContent=k?tr(k):''}
 function reset(){drop();$('mycode').textContent='';say('')}
-function mkPeer(id){if(!window.Peer){say('neterr');return null}var p=id?new Peer(id):new Peer();p.on('disconnected',function(){setTimeout(function(){if(p===peer&&!p.destroyed&&p.disconnected)p.reconnect()},1000)});return p}
-function gen(){reset();$('joinbox').style.display='none';say('wait');var code=String(100000+Math.random()*900000|0),p=peer=mkPeer('ofiarena-'+code);if(!p)return;
-  p.on('open',function(){if(p===peer&&!net){$('mycode').textContent=code;say('send')}});
-  p.on('connection',function(c){if(p!==peer||conn){c.on('open',function(){c.close()});return}host=true;wire(c)});
-  p.on('error',function(e){if(p!==peer||net)return;if(e.type==='unavailable-id')gen();else say('neterr')})}
-function join(){var code=$('code').value.replace(/\D/g,'');if(code.length!==6){say('badcode');return}reset();say('wait');var p=peer=mkPeer();if(!p)return;
-  p.on('open',function(){if(p!==peer||conn)return;host=false;wire(p.connect('ofiarena-'+code,{reliable:true}))});
-  p.on('error',function(e){if(p!==peer||net)return;say(e.type==='peer-unavailable'?'badcode':'neterr')})}
+function dial(){var my=sess;if(sock)sock.end();
+  sock=mq(BR[code[0]>'4'?1:0],topic(host),function(){if(my!==sess)return;up=true;if(!paired&&host){$('mycode').textContent=code;say('send')}},
+  function(d){if(my===sess)got(d)},
+  function(){if(my!==sess)return;
+    if(up){if(paired)toast(tr('recon'));setTimeout(function(){if(my===sess)dial()},1500)}
+    else if(host&&code[0]<'5')gen(1);else{reset();say('neterr')}})}
+function begin(){t0=Date.now();say('wait');dial();timer=setInterval(function(){
+  if(!paired){if(!host&&up){put({hi:1});if(Date.now()-t0>30000){reset();say('badcode')}}return}
+  tx();var q=Date.now()-seen;if(q>60000)gone();else if(q>9000)toast(tr('weak'))},2000)}
+function gen(i){reset();$('joinbox').style.display='none';if(!navigator.onLine){say('offline');return}host=true;code=String((i===1?500000:100000)+(Math.random()*400000|0));begin()}
+function join(){var c=$('code').value.replace(/\D/g,'');if(c.length!==6){say('badcode');return}reset();if(!navigator.onLine){say('offline');return}host=false;code=c;begin()}
 function flip(m){return m.o?{o:m.o,r:8-m.r,c:8-m.c}:{r:9-m.r,c:9-m.c}}
 function legal(m){return m.o?(m.o==='h'||m.o==='v')&&canWall(S,m.o,m.r,m.c):steps(S,1).some(function(p){return p[0]===m.r&&p[1]===m.c})}
-function wire(c){conn=c;
-  c.on('open',function(){if(c!==conn)return;net=true;round=0;seen=Date.now();$('code').blur();layout();start();
-    hb=setInterval(function(){c.send({ping:1});if(Date.now()-seen>60000)gone()},3000)});
-  c.on('data',function(d){if(c!==conn||!d)return;seen=Date.now();
-    if(d.bye)gone();else if(d.next>round)start(d.next);else if(d.m&&d.n===round&&on&&S.t===1){var m=flip(d.m);if(legal(m))apply(m)}});
-  c.on('close',function(){if(c===conn)gone()})}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&peer&&!peer.destroyed&&peer.disconnected)peer.reconnect()});
+function pair(id){other=id;paired=net=true;seen=Date.now();if(host)put({ok:other});$('code').blur();layout();round=0;start()}
+function got(d){
+  if(!paired){if(host&&d.hi)pair(d.id);else if(!host&&d.ok===myId)pair(d.id);return}
+  if(d.id!==other)return;seen=Date.now();
+  if(d.hi){if(host)put({ok:other});return}
+  if(d.bye){gone();return}
+  if(d.n>round)start(d.n);
+  if(d.m&&d.n===round&&d.k===cnt&&on&&S.t===1){var m=flip(d.m);if(legal(m))apply(m)}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)seen=Date.now()});
 $('go').onclick=function(){start()};
-$('again').onclick=function(){if(net){conn.send({next:round+1});start(round+1)}else start()};
+$('again').onclick=function(){if(net){start(round+1);tx()}else start()};
 $('home').onclick=$('back').onclick=home;
 $('friend').onclick=function(){reset();$('code').value='';$('joinbox').style.display='none';back='online';show('online')};
-$('gen').onclick=gen;
+$('gen').onclick=function(){gen(0)};
 $('enter').onclick=function(){reset();$('joinbox').style.display='block';$('code').focus()};
 $('join').onclick=join;
 $('lang').onclick=function(){drag=null;back=['menu','end','online'].filter(function(i){return $(i).classList.contains('on')})[0]||'';show('langmenu')};
