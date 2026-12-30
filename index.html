@@ -64,13 +64,14 @@ p.sm{font-size:calc(var(--u)*13.5)}
 #mycode:empty{display:none}.code{display:block;width:100%;font:inherit;font-size:calc(var(--u)*30);text-align:center;letter-spacing:.2em;color:var(--ink);background:#fffbd8;border:calc(var(--u)*2) solid #b9dc8d;border-radius:calc(var(--u)*14);margin-top:calc(var(--u)*10);padding:calc(var(--u)*6);-webkit-user-select:text;user-select:text}
 .full{display:none;position:fixed;inset:0;z-index:50;background:#fff89c;flex-direction:column;justify-content:center;text-align:center;padding:20px;line-height:2;font-family:Itim,sans-serif}@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){#rot{display:flex}}
 #room{display:none;position:fixed;inset:0;z-index:40;background:#fff89c;flex-direction:column;align-items:center;justify-content:center;font-family:Itim,sans-serif;color:#3f5a2a;font-size:18px}#room.on{display:flex}#tv{width:280px;height:210px;border:4px solid #fff;border-radius:12px}#ro{position:absolute;top:14px;right:14px;background:#fffbd8;border-radius:12px;padding:8px 12px}#room .btn{width:220px}
-#give{position:absolute;display:none;top:calc(var(--u)*12);left:calc(var(--u)*92);width:calc(var(--u)*84);min-height:calc(var(--u)*42);border:0;border-radius:calc(var(--u)*14);background:var(--card);color:#b3362c;font-family:Itim,sans-serif;font-size:calc(var(--u)*13)}
+#give{position:absolute;display:none;top:calc(var(--u)*12);left:calc(var(--u)*130);width:calc(var(--u)*100);height:calc(var(--u)*58);margin:0;padding:0;color:#b3362c;font-weight:700;font-size:calc(var(--u)*18);line-height:1.1}
+#turn{width:calc(var(--u)*104);height:calc(var(--u)*58);box-sizing:border-box;padding:0 calc(var(--u)*8);line-height:1.1}#turn i{flex:none}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OFIarena","url":"https://ofiarena.pl/","description":"Darmowa gra przeglądarkowa z owieczką OFI."}</script>
 </head><body>
 <div id="wrap"><div id="stage">
 <canvas id="cv"></canvas>
 <button id="lang" type="button" aria-label="Język / Language / Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5a2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.5 0 19M12 2.5c-3 3-3 16.5 0 19"/></svg><b id="langc">PL</b></button>
-<button id="give" type="button"></button>
+<button id="give" class="btn alt" type="button"></button>
 <div id="turn" role="status"><i></i><span></span></div>
 <div id="bar"><button class="btn alt v" data-o="v"><i></i><span data-i18n="vert"></span></button><button class="btn alt h" data-o="h"><i></i><span data-i18n="horiz"></span></button></div>
 <div class="ov on" id="menu"><div class="card"><img class="logo" src="logo.png" alt=""><h1>OFIarena</h1><p data-i18n="intro"></p>
