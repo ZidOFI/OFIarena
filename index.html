@@ -116,23 +116,38 @@ function moves(s){var i=s.t,res=steps(s,i).map(function(p){return{r:p[0],c:p[1]}
       if(Math.abs(a-b)===10){add('h',r,c);add('h',r,c-1)}else{add('v',r,c);add('v',r-1,c)}}
     s.p.forEach(function(q){for(var y=q[0]-1;y<=q[0];y++)for(var x=q[1]-1;x<=q[1];x++){add('h',y,x);add('v',y,x)}})}
   return res.length?res:[{pass:1}]}
-function score(s){var i=s.t,o=1-i;return (path(s,o).length-path(s,i).length)*10+(s.w[i]-s.w[o])*4+5}
-var deadline=0;
-function nega(s,d,a,b){
-  if(s.p[1-s.t][0]===G[1-s.t])return -1000-d;
-  if(!d)return score(s);
-  if(Date.now()>deadline)throw 'T';
-  var m=moves(s);for(var i=0;i<m.length;i++){var v=-nega(play(s,m[i]),d-1,-b,-a);if(v>a){a=v;if(a>=b)break}}return a}
-var LV=[[1,200,.35],[1,200,.18],[2,500,.1],[2,600,.02],[4,1200,0]];
-function botMove(s,lv){var L=LV[lv],m=moves(s),win=m.filter(function(x){return !x.o&&!x.pass&&x.r===G[s.t]})[0];
-  if(win)return win;
-  if(Math.random()<L[2]){var st=m.filter(function(x){return !x.o});if(st.length)return st[Math.random()*st.length|0]}
-  var list=m.map(function(x){return{m:x,v:-score(play(s,x))+Math.random()}}).sort(function(a,b){return b.v-a.v}),best=list[0].m;
-  deadline=Date.now()+L[1];
-  try{for(var d=2;d<=L[0];d++){var a=-1e9,cur=null;
-    for(var i=0;i<list.length;i++){var v=-nega(play(s,list[i].m),d-1,-1e9,-a)+Math.random()*.4;list[i].v=v;if(v>a){a=v;cur=list[i].m}}
-    best=cur;list.sort(function(x,y){return y.v-x.v})}}catch(e){if(e!=='T')throw e}
-  return best}
+var STY=[[8,5,.2,.3],[3,8,.6,.3],[5,6,.4,.7]],LV=[[9,-2,0,.65],[6,-1,0,.4],[3,0,1,.08],[1.5,0,1,0],[.3,1,1,0]],B={st:0,cd:false};
+function newBot(){B.st=(B.st+1+(Math.random()*2|0))%3;B.cd=false}
+function len(s,i){return path(s,i).length-1}
+function cuts(s,who){var res=[],seen={},p=path(s,who);
+  function add(o,r,c){var k=o+r+c;if(!seen[k]){seen[k]=1;if(canWall(s,o,r,c))res.push({o:o,r:r,c:c})}}
+  for(var j=0;j<p.length-1;j++){var a=p[j],b=p[j+1],r=Math.min(a/10|0,b/10|0),c=Math.min(a%10,b%10);
+    if(Math.abs(a-b)===10){add('h',r,c);add('h',r,c-1)}else{add('v',r,c);add('v',r-1,c)}}
+  return res}
+function gain(s,n,i){return len(n,1-i)-len(s,1-i)-(len(n,i)-len(s,i))}
+function bestGain(s,i){if(!s.w[i])return 0;var t={p:s.p,w:s.w,H:s.H,V:s.V,t:i},best=0;
+  cuts(t,1-i).forEach(function(m){var g=gain(t,play(t,m),i);if(g>best)best=g});return best}
+function botMove(s,lv){var L=LV[lv],T=STY[B.st],me=s.t,op=1-me,d0=len(s,me),o0=len(s,op),
+  losing=d0>o0,attack=o0<=T[1]+L[1]||(losing&&o0<=7),all=moves(s),list=[],i;
+  var walls=[];if(s.w[me]&&Math.random()>=L[3]){var seen={};cuts(s,op).forEach(function(m){seen[m.o+m.r+m.c]=1;walls.push(m)});
+    var q=s.p[op];for(var r=q[0]-2;r<=q[0]+1;r++)for(var c=q[1]-2;c<=q[1]+1;c++)['h','v'].forEach(function(o){if(!seen[o+r+c]&&canWall(s,o,r,c))walls.push({o:o,r:r,c:c})})}
+  var block=false;
+  walls.forEach(function(m){var n=play(s,m),g=gain(s,n,me),plan=0;
+    if(g<0)return;
+    if(L[2]&&s.w[me]>1&&(attack||g>=1)){var t={p:n.p,w:n.w,H:n.H,V:n.V,t:me};plan=bestGain(t,me)}
+    if(!(g>=2||(attack&&g>=1)||(attack&&plan>=3)))return;
+    if(B.cd&&!(g>=2||o0<=3))return;
+    if(losing&&attack&&g>=1)block=true;
+    list.push({m:m,n:n,v:(len(n,op)-len(n,me))*10-(s.w[op]-n.w[me])*T[0]+plan*10*T[2]})});
+  for(i=0;i<all.length;i++){var m=all[i];if(m.o||m.pass)continue;if(m.r===G[me])return m;var n=play(s,m);
+    list.push({m:m,n:n,step:1,v:(len(n,op)-len(n,me))*10-(s.w[op]-n.w[me])*T[0]})}
+  if(!list.length)return all[0];
+  list.forEach(function(x){if(block&&x.step)x.v-=14;x.v+=Math.random()*L[0]});
+  list.sort(function(a,b){return b.v-a.v});
+  if(L[2]){list=list.slice(0,8);list.forEach(function(x){
+    if(len(x.n,op)<=1&&!x.m.o)x.v-=len(x.n,me)>0?20:0;
+    x.v-=bestGain(x.n,op)*10*T[3]});list.sort(function(a,b){return b.v-a.v})}
+  B.cd=!!list[0].m.o;return list[0].m}
 var TR={
 pl:{intro:"Dojdź na drugi koniec łąki przed przeciwnikiem.",play:"Graj z botem",friend:"Graj z kimś",gen:"Wygeneruj kod",enter:"Wpisz kod",join:"Połącz",wait:"Łączenie…",send:"Podaj ten kod drugiej osobie i czekaj.",badcode:"Nie ma takiej gry. Sprawdź kod; obie osoby muszą mieć otwartą, odświeżoną grę.",neterr:"Nie udało się połączyć. Zmień sieć (Wi‑Fi lub dane) albo wyłącz VPN i spróbuj ponownie.",weak:"Słabe połączenie, czekam…",recon:"Łączę ponownie…",offline:"Brak internetu. Z botem możesz grać dalej.",gone:"Druga osoba się rozłączyła",theirs:"Tura przeciwnika",opp:"Rowy przeciwnika",install:"Zainstaluj grę",again:"Zagraj jeszcze raz",menu:"Menu",langT:"Wybierz język",close:"Zamknij",yours:"Twoja tura",bots:"Tura bota",vert:"Rów pionowy",horiz:"Rów poziomy",you:"Twoje rowy",bot:"Rowy bota",won:"Gratulacje, wygrana!",lost:"Niestety przegrałeś/aś",bad:"Tu nie można postawić rowu",skip:"Brak ruchu, tracisz turę",hIos:"Stuknij „Udostępnij”, a potem „Do ekranu początkowego”.",hGen:"Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”."},
 en:{intro:"Reach the far side of the meadow before your opponent.",play:"Play vs bot",friend:"Play with someone",gen:"Generate code",enter:"Enter code",join:"Connect",wait:"Connecting…",send:"Give this code to the other player and wait.",badcode:"No such game. Check the code; both players need the game open and refreshed.",neterr:"Couldn’t connect. Switch network (Wi‑Fi or mobile data) or turn off your VPN and try again.",weak:"Weak connection, waiting…",recon:"Reconnecting…",offline:"No internet. You can still play the bot.",gone:"The other player disconnected",theirs:"Opponent’s turn",opp:"Opponent’s ditches",install:"Install game",again:"Play again",menu:"Menu",langT:"Choose language",close:"Close",yours:"Your turn",bots:"Bot’s turn",vert:"Vertical ditch",horiz:"Horizontal ditch",you:"Your ditches",bot:"Bot’s ditches",won:"Congratulations, you won!",lost:"Sorry, you lost",bad:"You can’t dig a ditch here",skip:"No move, turn skipped",hIos:"Tap “Share”, then “Add to Home Screen”.",hGen:"Open the browser menu and choose “Install app” or “Add to Home screen”."},
@@ -152,7 +167,7 @@ function show(id){['menu','end','online','langmenu'].forEach(function(o){$(o).cl
 function ui(){var me=on&&S.t===0;$('turn').style.display=on?'flex':'none';$('turn').className=me?'':'no';$('turn').lastChild.textContent=tr(me?'yours':net?'theirs':'bots');
   $('bar').style.display=me?'flex':'none';document.querySelectorAll('#bar .btn').forEach(function(b){b.disabled=!S.w[0]});
   if($('end').classList.contains('on')||!on)$('endT').textContent=tr(S.p[0][0]===0?'won':'lost')}
-function start(n){ev('start-gry','Start gry');if(net){round=typeof n==='number'?n:round+1;first=(round%2===1)===host?0:1}else first=1-first;game++;cnt=0;last=null;S=fresh(first);on=true;drag=null;show('');turn()}
+function start(n){ev('start-gry','Start gry');if(net){round=typeof n==='number'?n:round+1;first=(round%2===1)===host?0:1}else first=1-first;newBot();game++;cnt=0;last=null;S=fresh(first);on=true;drag=null;show('');turn()}
 function turn(){ui();var g=game;
   if(net?!steps(S,S.t).length&&!S.w[S.t]:moves(S)[0].pass){if(S.t===0)toast(tr('skip'));setTimeout(function(){if(g===game){S=play(S,{pass:1});cnt++;turn()}},900);return}
   if(S.t===1&&!net)setTimeout(function(){if(g===game&&on)apply(botMove(S,lv))},450)}
