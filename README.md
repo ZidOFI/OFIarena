@@ -16,6 +16,7 @@ Przejdź OFI na drugą stronę łąki, zanim zrobi to przeciwnik. Grać można z
 - po 10 rowów dla każdej strony, pionowych lub poziomych
 - bot, którego poziom dopasowuje się do Twoich wyników
 - gra we dwie osoby na dwóch urządzeniach, na kod
+- losowy przeciwnik z poczekalnią i liczbą graczy online
 - trzy języki: polski, angielski i włoski
 - instalacja jako aplikacja i granie z botem bez internetu
 
