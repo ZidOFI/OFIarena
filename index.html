@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFIarena</title>
+<title>OFIarena – darmowa gra z owieczką OFI</title>
 <meta name="description" content="Darmowa gra przeglądarkowa z owieczką OFI.">
 <link rel="canonical" href="https://ofiarena.pl/">
 <link rel="icon" href="/favicon.webp">
@@ -71,7 +71,7 @@ body,#cv{touch-action:pinch-zoom}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OFIarena","url":"https://ofiarena.pl/","description":"Darmowa gra przeglądarkowa z owieczką OFI."}</script>
 </head><body>
 <div id="wrap"><div id="stage">
-<canvas id="cv"></canvas>
+<canvas id="cv" role="img" aria-label="OFIarena"></canvas>
 <button id="lang" type="button" aria-label="Język / Language / Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5a2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.5 0 19M12 2.5c-3 3-3 16.5 0 19"/></svg><b id="langc">PL</b></button>
 <button id="give" class="btn alt" type="button"></button>
 <div id="turn" role="status"><i></i><span></span></div>
@@ -93,7 +93,7 @@ body,#cv{touch-action:pinch-zoom}
 <div class="full" id="err" onclick="location.reload()">Coś się zepsuło. Dotknij, aby odświeżyć.<br>Something went wrong. Tap to reload.<br>Qualcosa è andato storto. Tocca per ricaricare.</div>
 <div class="full" id="rot">Obróć telefon pionowo.<br>Turn your phone upright.<br>Gira il telefono in verticale.</div>
 <script>onerror=function(m,src){if(src&&src.indexOf(location.host)>-1)document.getElementById('err').style.display='flex'}</script>
-<script>
+<script id="logic">
 var N=10,G=[0,9];
 function fresh(first){return{p:[[9,4],[0,5]],w:[10,10],H:Array(81).fill(0),V:Array(81).fill(0),t:first}}
 function open(s,r,c,dr,dc){var y=r+dr,x=c+dc;if(y<0||y>9||x<0||x>9)return false;
@@ -161,6 +161,8 @@ function botMove(s,lv){var L=LV[lv],G2=SG[B.k],K=G2[2],T=STY[B.st].slice();T[0]=
     if(len(x.n,op)<=1&&!x.m.o)x.v-=len(x.n,me)>0?20:0;
     x.v-=bestGain(x.n,op)*10*T[3]});list.sort(function(a,b){return b.v-a.v})}
   B.cd=!!list[0].m.o;return list[0].m}
+</script>
+<script>
 var TR={
 pl:{intro:"Dojdź na drugi koniec łąki przed przeciwnikiem.",play:"Graj z botem",friend:"Graj ze znajomym",rand:"Losowy przeciwnik",search:"Czekam na gracza…",found:"Znaleziono gracza!",give:"Poddaj partię",sure:"Na pewno?",sty:"Styl",s0:"Biegacz",s1:"Murarz",s2:"Ostrożny",str:"Strategia",next:"Następna partia",busy:"Gracz kończy partię z botem…",meanwhile:"Zagraj na razie z botem",waits:"Gracz czeka! Następna partia z człowiekiem.",human:"CZŁOWIEK",on:"🟢 Graczy online: ",always:"Zawsze znajdzie się rywal 🐑",names:"Spacerowicz,Gapa,Płotek,Zygzak,Strażnik,Boczna ścieżka,Lustro,Sknera,Szybki rów,Mur przy mecie,Korytarz,Zasadzka,Flanka,Cierpliwy,Pościg,Lejek,Podwójna zapora,Tunel,Kontra,Końcówka,Spirala,Labirynt,Klatka,Podwójna pułapka,Twierdza",lvl:"Poziom",gen:"Wygeneruj kod",enter:"Wpisz kod",join:"Połącz",wait:"Łączenie…",send:"Podaj ten kod drugiej osobie i czekaj.",badcode:"Nie ma takiej gry. Sprawdź kod; obie osoby muszą mieć otwartą, odświeżoną grę.",neterr:"Nie udało się połączyć. Zmień sieć (Wi‑Fi lub dane) albo wyłącz VPN i spróbuj ponownie.",weak:"Słabe połączenie, czekam…",recon:"Łączę ponownie…",offline:"Brak internetu. Z botem możesz grać dalej.",gone:"Druga osoba się rozłączyła",theirs:"Tura przeciwnika",opp:"Rowy przeciwnika",install:"Zainstaluj grę",again:"Zagraj jeszcze raz",menu:"Menu",langT:"Wybierz język",close:"Zamknij",yours:"Twoja tura",bots:"Tura bota",vert:"Rów pionowy",horiz:"Rów poziomy",you:"Twoje rowy",bot:"Rowy bota",won:"Gratulacje, wygrana!",lost:"Niestety przegrałeś/aś",bad:"Tu nie można postawić rowu",skip:"Brak ruchu, tracisz turę",hIos:"Stuknij „Udostępnij”, a potem „Do ekranu początkowego”.",hGen:"Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”."},
 en:{intro:"Reach the far side of the meadow before your opponent.",play:"Play vs bot",friend:"Play with a friend",rand:"Random opponent",search:"Waiting for a player…",found:"Player found!",give:"Give up",sure:"Sure?",sty:"Style",s0:"Runner",s1:"Builder",s2:"Cautious",str:"Strategy",next:"Next game",busy:"A player is finishing a bot game…",meanwhile:"Play the bot meanwhile",waits:"A player is waiting! Next game vs a human.",human:"HUMAN",on:"🟢 Players online: ",always:"There’s always a rival 🐑",names:"Stroller,Daydreamer,Little fence,Zigzag,Guard,Side path,Mirror,Miser,Quick ditch,Goal wall,Corridor,Ambush,Flank,Patient,Chase,Funnel,Double barrier,Tunnel,Counter,Endgame,Spiral,Maze,Cage,Double trap,Fortress",lvl:"Level",gen:"Generate code",enter:"Enter code",join:"Connect",wait:"Connecting…",send:"Give this code to the other player and wait.",badcode:"No such game. Check the code; both players need the game open and refreshed.",neterr:"Couldn’t connect. Switch network (Wi‑Fi or mobile data) or turn off your VPN and try again.",weak:"Weak connection, waiting…",recon:"Reconnecting…",offline:"No internet. You can still play the bot.",gone:"The other player disconnected",theirs:"Opponent’s turn",opp:"Opponent’s ditches",install:"Install game",again:"Play again",menu:"Menu",langT:"Choose language",close:"Close",yours:"Your turn",bots:"Bot’s turn",vert:"Vertical ditch",horiz:"Horizontal ditch",you:"Your ditches",bot:"Bot’s ditches",won:"Congratulations, you won!",lost:"Sorry, you lost",bad:"You can’t dig a ditch here",skip:"No move, turn skipped",hIos:"Tap “Share”, then “Add to Home Screen”.",hGen:"Open the browser menu and choose “Install app” or “Add to Home screen”."},
@@ -170,6 +172,12 @@ function evLoad(n,t,k){if(window.goatcounter&&window.goatcounter.count)ev(n,t);e
 var $=function(i){return document.getElementById(i)},cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage'),
 W=360,H=640,K=1,C=29.5,P=35,X=7.75,Y=130,S=fresh(0),on=false,drag=null,first=1,lv=0,glv=0,LANG,tt,game=0,back='menu';
 try{var q=+localStorage.getItem('ofiarena-lv');if(localStorage.getItem('ofiarena-lv')!==null&&LV[q])lv=q}catch(e){}
+var wk=null;
+try{wk=new Worker(URL.createObjectURL(new Blob([$('logic').textContent+';onmessage=function(e){var d=e.data;B=d.B;postMessage({m:botMove(d.s,d.lv),B:B,g:d.g})}'])));
+  wk.onmessage=function(e){var d=e.data;if(d.g!==game||!on||net||S.t!==1)return;B=d.B;apply(d.m)};
+  wk.onerror=function(e){e.preventDefault();wk=null;if(on&&!net&&S.t===1)apply(botMove(S,glv))}}catch(e){wk=null}
+function think(g){if(wk)wk.postMessage({s:S,lv:glv,B:B,g:g});else apply(botMove(S,glv))}
+addEventListener('keydown',function(e){var d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d||!on||S.t!==0)return;var p=S.p[0],m=steps(S,0).filter(function(s){return Math.sign(s[0]-p[0])===d[0]&&Math.sign(s[1]-p[1])===d[1]})[0];if(m){e.preventDefault();apply({r:m[0],c:m[1]})}});
 function tr(k){return TR[LANG][k]}
 function detectLang(){try{var s=localStorage.getItem('ofi-lang');if(TR[s])return s}catch(e){}
   var a=navigator.languages||[navigator.language];for(var i=0;i<a.length;i++){var n=(a[i]+'').slice(0,2).toLowerCase();if(TR[n])return n}return 'pl'}
@@ -183,7 +191,7 @@ function ui(){$('give').style.display=on?'block':'none';$('give').textContent=tr
 function start(n){ev('start-gry','Start gry');if(net){round=typeof n==='number'?n:round+1;first=(round%2===1)===host?0:1}else first=1-first;glv=lv;if(rnd&&!net){glv=Math.random()*5|0;first=Math.random()*2|0}$('again').setAttribute('data-i18n',rnd?'next':'again');$('again').textContent=tr(rnd?'next':'again');$('room').classList.remove('on');clearTimeout(sure);sure=0;gave=false;newBot(glv);game++;cnt=0;last=null;S=fresh(first);on=true;drag=null;show('');turn()}
 function turn(){ui();var g=game;
   if(net?!steps(S,S.t).length&&!S.w[S.t]:moves(S)[0].pass){if(S.t===0)toast(tr('skip'));setTimeout(function(){if(g===game){S=play(S,{pass:1});cnt++;turn()}},900);return}
-  if(S.t===1&&!net)setTimeout(function(){if(g===game&&on)apply(botMove(S,glv))},450)}
+  if(S.t===1&&!net)setTimeout(function(){if(g===game&&on)think(g)},450)}
 var won=false,gave=false,sure=0;
 function finish(w){on=false;drag=null;won=w===0;
     if(!net&&!rnd)lv=Math.max(0,Math.min(4,lv+(won?1:-1)));try{localStorage.setItem('ofiarena-lv',lv)}catch(e){}
@@ -214,14 +222,18 @@ function ditch(o,x,y,col){var L=C*2+P-C,T=9,w=o==='h'?L:T,h=o==='h'?T:L;x-=w/2;y
   box(x,y,w,h,4);cx.fillStyle=col||'#8a5a2b';cx.fill();cx.strokeStyle='#4f3013';cx.lineWidth=1.5;cx.stroke();
   box(x+2.5,y+2.5,w-5,h-5,2);cx.fillStyle='rgba(50,28,8,.45)';cx.fill()}
 function mid(i){return (i+1)*P-(P-C)/2}
-function draw(now){requestAnimationFrame(draw);var t=now/1000;if($('room').classList.contains('on'))tv(t);
+var board,lt=0;
+function tiles(){if(board&&board.k===K)return board;var main=cx;board=document.createElement('canvas');board.k=K;board.width=Math.ceil(W*K);board.height=Math.ceil(H*K);cx=board.getContext('2d');cx.setTransform(K,0,0,K,0,0);
+  for(var r=0;r<10;r++)for(var c=0;c<10;c++){var bx=X+c*P,by=Y+r*P;box(bx,by,C,C,6);cx.fillStyle=(r+c)%2?'#a6d46f':'#b6de82';cx.fill();
+    cx.strokeStyle='#86b552';cx.beginPath();cx.moveTo(bx+7,by+23);cx.lineTo(bx+9,by+19);cx.lineTo(bx+11,by+23);cx.lineWidth=1.2;cx.stroke();
+    if(r===0||r===9){box(bx+1,by+1,C-2,C-2,5);cx.strokeStyle=r?'#e0453a':'#2f7fe0';cx.lineWidth=2.5;cx.stroke()}}
+  cx=main;return board}
+function draw(now){requestAnimationFrame(draw);if(!drag&&now-lt<32)return;lt=now;var t=now/1000;if($('room').classList.contains('on'))tv(t);
   cx.setTransform(K,0,0,K,0,0);cx.fillStyle='#fff89c';cx.fillRect(0,0,W,H);
   leaves.forEach(function(l){drawLeaf(l,t)});
   cx.fillStyle='#b9dc8d';cx.fillRect(0,615,W,25);for(var x=20;x<W;x+=90){tree(x,603,.7);cloud(x+30,622,.7)}
   cx.textAlign='center';cx.fillStyle='#3f5a2a';cx.font='28px Itim,sans-serif';cx.fillText('OFIarena',W/2,94);
-  for(var r=0;r<10;r++)for(var c=0;c<10;c++){var bx=X+c*P,by=Y+r*P;box(bx,by,C,C,6);cx.fillStyle=(r+c)%2?'#a6d46f':'#b6de82';cx.fill();
-    cx.strokeStyle='#86b552';cx.beginPath();cx.moveTo(bx+7,by+23);cx.lineTo(bx+9,by+19);cx.lineTo(bx+11,by+23);cx.lineWidth=1.2;cx.stroke();
-    if(r===0||r===9){box(bx+1,by+1,C-2,C-2,5);cx.strokeStyle=r?'#e0453a':'#2f7fe0';cx.lineWidth=2.5;cx.stroke()}}
+  cx.drawImage(tiles(),0,0,board.width/K,board.height/K);
   for(var i=0;i<81;i++){var wx=X+mid(i%9),wy=Y+mid(i/9|0);if(S.H[i])ditch('h',wx,wy);if(S.V[i])ditch('v',wx,wy)}
   if(on&&S.t===0&&!drag)steps(S,0).forEach(function(p){cx.beginPath();cx.arc(X+p[1]*P+C/2,Y+p[0]*P+C/2,6,0,6.283);cx.fillStyle='#111';cx.fill()});
   S.p.forEach(function(p,i){if(!(img[i].complete&&img[i].naturalWidth)){cx.beginPath();cx.arc(X+p[1]*P+C/2,Y+p[0]*P+C/2,13,0,6.283);cx.fillStyle=i?'#2f7fe0':'#e0453a';cx.fill()}else cx.drawImage(img[i],X+p[1]*P-5,Y+p[0]*P-5,C+10,C+10)});
@@ -270,7 +282,7 @@ function dial(){var my=sess;if(sock)sock.end();
     else if(rnd)search();else if(host&&code[0]<'5')gen(1);else{reset();say('neterr')}})}
 function begin(){t0=Date.now();say('wait');dial();timer=setInterval(function(){
   if(!paired){if(rnd){if(Date.now()-t0>15000){search();return}}if(!host&&up){put({hi:1});if(Date.now()-t0>30000){reset();say('badcode')}}return}
-  tx();var q=Date.now()-seen;if(q>60000)gone();else if(q>9000)toast(tr('weak'))},2000)}
+  tx();var q=Date.now()-seen;if(q>60000)gone();else if(q>12000)toast(tr('weak'))},3000)}
 function gen(i){reset();$('joinbox').style.display='none';if(!navigator.onLine){say('offline');return}host=true;code=String((i===1?500000:100000)+(Math.random()*400000|0));begin()}
 function join(){var c=$('code').value.replace(/\D/g,'');if(c.length!==6){say('badcode');return}reset();if(!navigator.onLine){say('offline');return}host=false;code=c;begin()}
 function flip(m){return m.o?{o:m.o,r:8-m.r,c:8-m.c}:{r:9-m.r,c:9-m.c}}
@@ -281,7 +293,7 @@ function got(d){
   if(d.id!==other)return;seen=Date.now();
   if(d.hi){if(host)put({ok:other});return}
   if(d.bye){gone();return}
-  if(d.n>round)start(d.n);
+  if(d.n===round+1)start(d.n);
   if(d.g&&d.n===round&&on){finish(0);return}
   if(d.m&&d.n===round&&d.k===cnt&&on&&S.t===1){var m=flip(d.m);if(legal(m))apply(m)}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)seen=Date.now()});
@@ -293,14 +305,14 @@ $('gen').onclick=function(){gen(0)};
 $('enter').onclick=function(){reset();$('joinbox').style.display='block';$('code').focus()};
 $('join').onclick=join;
 $('give').onclick=function(){if(!on)return;if(!sure){sure=setTimeout(function(){sure=0;ui()},3000);ui();return}clearTimeout(sure);sure=0;gave=true;if(net)tx();finish(1)};
-var lob=null,lb=0,peers={},ls=null,rnd=false,pend=0,pt=0,pc='',LT='ofiarena/3/lobby';
+var lob=null,lb=0,peers=Object.create(null),ls=null,rnd=false,pend=0,pt=0,pc='',LT='ofiarena/3/lobby';
 function listen(){if(lob)return;var ok=false;lob=mq(BR[lb],LT,function(){ok=true;beat()},hear,function(){lob=null;if(!ok)lb=1-lb;setTimeout(listen,4000)})}
 function tell(o){if(lob){o.id=myId;lob.send(LT,o)}}
 function beat(){if(ls&&!document.hidden)tell({s:ls})}
 function count(){var n=0,now=Date.now();for(var k in peers){if(now-peers[k].t>8000)delete peers[k];else n++}
   document.querySelectorAll('.onl').forEach(function(e){e.textContent=n});$('ro').style.display=n?'block':'none';$('sub').textContent=n?tr('on')+n:tr('always')}
 var told=0;
-function hear(d){if(!d.id||d.id===myId)return;if(d.bye)delete peers[d.id];else if(d.s)peers[d.id]={t:Date.now(),s:d.s};count();
+function hear(d){if(typeof d.id!=='string'||!d.id||d.id.length>12||d.id===myId)return;if(d.bye)delete peers[d.id];else if(d.s)peers[d.id]={t:Date.now(),s:d.s};count();
   if(ls==='b'&&d.s==='w'&&!told){told=1;toast(tr('waits'))}
   var now=Date.now();if(ls!=='w'||document.hidden||d.bye)return;
   if(d.to===myId){if(d.inv&&now>pt&&/^[09]\d{9}$/.test(d.inv)){tell({to:d.id,ok:d.inv});match(d.inv,false)}else if(d.ok&&d.id===pend&&d.ok===pc)match(pc,true)}
