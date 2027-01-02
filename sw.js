@@ -1,5 +1,5 @@
-const V = 'ofiarena-v8';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'bird.webp', 'bird2.webp', 'logo.png',
+const V = 'ofiarena-v9';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'bird.webp', 'bird2.webp', 'logo.webp',
   'favicon.webp', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'Itim-Regular.woff2', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
